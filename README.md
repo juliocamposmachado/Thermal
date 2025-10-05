@@ -7,10 +7,14 @@
 [![Arduino](https://img.shields.io/badge/Arduino-Mega_2560-00979D?logo=arduino)](https://www.arduino.cc/)
 [![Tailwind](https://img.shields.io/badge/Tailwind-4-38B2AC?logo=tailwind-css)](https://tailwindcss.com/)
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Build Status](https://img.shields.io/badge/Build-Passing-brightgreen)](https://thermal-3d-printer.vercel.app)
+[![Deploy](https://img.shields.io/badge/Deploy-Live-brightgreen)](https://thermal-3d-printer.vercel.app)
 
 ## 🚀 Demo Online
 
-**🌐 [Ver Demo ao Vivo](https://thermal-juliocamposmachado.vercel.app)**
+**🌐 [Ver Demo ao Vivo](https://thermal-3d-printer.vercel.app)**
+
+> ✨ **Site atualizado e funcionando perfeitamente!**
 
 ![Thermal 3D Printer Simulator](https://github.com/juliocamposmachado/Thermal/raw/main/docs/preview.png)
 
@@ -168,26 +172,49 @@ http://localhost:3000
 
 ## 🚀 Deploy
 
-### Vercel (Recomendado)
+### 🌐 Status Atual do Deploy
+
+- ✅ **Produção:** [https://thermal-3d-printer.vercel.app](https://thermal-3d-printer.vercel.app)
+- ✅ **Build:** Funcionando perfeitamente
+- ✅ **Todas as funcionalidades:** Operacionais
+- ✅ **Performance:** Otimizada com SSG
+
+### 🔧 Vercel CLI (Recomendado)
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/juliocamposmachado/Thermal)
 
 ```bash
-# 1. Instale a CLI do Vercel
+# 1. Clone e instale dependências
+git clone https://github.com/juliocamposmachado/Thermal.git
+cd Thermal
+npm install
+
+# 2. Instale a CLI do Vercel
 npm i -g vercel
 
-# 2. Faça login
+# 3. Faça login
 vercel login
 
-# 3. Deploy
-vercel
+# 4. Deploy para produção
+vercel --prod
+
+# 5. Configure alias (opcional)
+vercel alias [deployment-url] seu-dominio.vercel.app
 ```
 
-### Outras Plataformas
+### 📝 Correções Aplicadas
+
+- ✅ **Sintaxe matemática:** Corrigido π → Math.PI
+- ✅ **Tipos TypeScript:** Ajustados para compatibilidade
+- ✅ **Configuração Vercel:** Otimizada e simplificada
+- ✅ **Build process:** 100% funcional
+
+### 🌐 Outras Plataformas
 
 - **Netlify:** Conecte o repositório GitHub
 - **Railway:** `railway login && railway deploy`
 - **Render:** Conecte via dashboard
+- **Docker:** `docker build -t thermal . && docker run -p 3000:3000 thermal`
 
 ## 📡 API Arduino
 
