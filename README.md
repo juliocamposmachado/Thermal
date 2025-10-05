@@ -1,109 +1,268 @@
-# 🔥 Simulador de Impressão 3D Multimateriais
+# 🔥 Thermal - Impressora 3D Multimateriais
 
-Sistema de simulação avançado para impressão 3D com múltiplos materiais: aço, alumínio, vidro, bronze, cobre e resinas. Monitoramento térmico em tempo real e visualização interativa.
+**Sistema avançado de simulação e controle para impressora 3D com aquecimento por indução multimateriais**
 
-## 🎯 Funcionalidades Principais
+[![Next.js](https://img.shields.io/badge/Next.js-15.5.4-black?logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![Arduino](https://img.shields.io/badge/Arduino-Mega_2560-00979D?logo=arduino)](https://www.arduino.cc/)
+[![Tailwind](https://img.shields.io/badge/Tailwind-4-38B2AC?logo=tailwind-css)](https://tailwindcss.com/)
+[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-- **Simulação em Tempo Real**: Visualize o processo de impressão camada por camada
-- **Monitoramento Térmico**: Relógios térmicos com temperaturas reais dos bicos
-- **Múltiplos Materiais**: Suporte para aço, alumínio, vidro, bronze, cobre e resinas
-- **Modelos Pré-configurados**: Óculos inteligentes, joias, ferramentas e mais
-- **Modelos Personalizados**: Crie suas próprias configurações de impressão
-- **Interface Moderna**: React + TypeScript + Tailwind CSS
-- **Animações Fluidas**: Framer Motion para transições suaves
+## 🚀 Demo Online
 
-## 🌡️ Materiais Suportados
+**🌐 [Ver Demo ao Vivo](https://thermal-juliocamposmachado.vercel.app)**
 
-| Material | Temperatura | Bico | Tempo Aquecimento |
-|----------|------------|------|-------------------|
-| Aço Inoxidável | 1450°C | Nozzle A | 8s |
-| Alumínio | 660°C | Nozzle B | 5s |
-| Vidro | 1400°C | Nozzle C | 10s |
-| Vidro Verde | 1400°C | Nozzle C | 10s |
-| Bronze | 950°C | Nozzle E | 6s |
-| Cobre | 1085°C | Nozzle F | 6s |
-| Resina Colorida | 200°C | Nozzle D | 2s |
+![Thermal 3D Printer Simulator](https://github.com/juliocamposmachado/Thermal/raw/main/docs/preview.png)
 
-## 🚀 Instalação
+## 📋 Sobre o Projeto
 
-### Pré-requisitos
+O **Thermal** é um projeto inovador que combina:
 
-- Node.js 18.x ou superior
-- npm ou yarn
-- Git
+- 🖥️ **Simulador Web** interativo em Next.js
+- ⚡ **Controle Arduino** para hardware real
+- 🔥 **Aquecimento por Indução** multimateriais
+- 🌡️ **Monitoramento térmico** em tempo real
+- 🛡️ **Sistema de segurança** industrial
 
-### Passos de Instalação
+### 🎯 Materiais Suportados
 
-1. **Clone o repositório:**
-   ```bash
-   git clone https://github.com/seu-usuario/3d-printer-simulator.git
-   cd 3d-printer-simulator
+| Material | Temperatura | Potência | Frequência |
+|----------|-------------|----------|------------|
+| 🔩 **Aço Inox** | 1450°C | 15kW | 25kHz |
+| 🪙 **Alumínio** | 660°C | 8kW | 50kHz |
+| 🪟 **Vidro** | 1400°C | 12kW | 15kHz |
+| 🥉 **Bronze** | 950°C | 10kW | 30kHz |
+| 🟠 **Cobre** | 1085°C | 12kW | 40kHz |
+| 🎨 **Resina** | 200°C | 2kW | 100kHz |
+
+## 🏗️ Estrutura do Projeto
+
+```
+Thermal/
+├── 🌐 src/                    # Simulador Web Next.js
+│   ├── app/                   # Páginas e layouts
+│   ├── components/            # Componentes React
+│   ├── data/                  # Dados dos materiais
+│   └── types/                 # Tipos TypeScript
+├── ⚡ arduino/                # Firmware Arduino
+│   ├── main.ino              # Código principal
+│   ├── config.h              # Configurações
+│   ├── induction_control.h    # Controle de indução
+│   ├── communication.h        # Comunicação serial
+│   ├── sensors.h              # Sistema de sensores
+│   └── README.md              # Doc do Arduino
+├── 📁 public/                 # Assets estáticos
+├── 📄 package.json           # Dependências Node.js
+└── 📖 README.md              # Este arquivo
+```
+
+## 🚀 Começando
+
+### 📋 Pré-requisitos
+
+- **Node.js** 18+ e **npm/yarn**
+- **Arduino IDE** (para o firmware)
+- **Git** para versionamento
+
+### 💻 Instalação Local
+
+```bash
+# 1. Clone o repositório
+git clone https://github.com/juliocamposmachado/Thermal.git
+cd Thermal
+
+# 2. Instale as dependências
+npm install
+# ou
+yarn install
+
+# 3. Execute o servidor de desenvolvimento
+npm run dev
+# ou
+yarn dev
+
+# 4. Abra no navegador
+http://localhost:3000
+```
+
+### ⚡ Arduino Setup
+
+1. **Instale as bibliotecas necessárias:**
+   - `PID_v1.h` - Controle PID
+   - `ArduinoJson.h` - Comunicação JSON
+
+2. **Configure o hardware:**
+   - Arduino Mega 2560
+   - Termopares tipo K
+   - Sensores de corrente ACS712
+   - Drivers PWM de potência
+
+3. **Upload do firmware:**
+   ```cpp
+   // Abra arduino/main.ino no Arduino IDE
+   // Configure a placa: Arduino Mega 2560
+   // Faça o upload
    ```
 
-2. **Instale as dependências:**
-   ```bash
-   npm install
-   # ou
-   yarn install
-   ```
+4. **Teste a comunicação:**
+   - Abra o Serial Monitor (115200 baud)
+   - Envie: `{"command":"ping"}`
+   - Resposta: `{"type":"response","command":"pong"}`
 
-3. **Execute o projeto localmente:**
-   ```bash
-   npm run dev
-   # ou
-   yarn dev
-   ```
+## 🌟 Funcionalidades
 
-4. **Abra no navegador:**
-   ```
-   http://localhost:3000
-   ```
+### 🖥️ Simulador Web
 
-## 🎮 Como Usar
+- ✅ **Interface interativa** com seleção de materiais
+- ✅ **Relógios térmicos** em tempo real
+- ✅ **Monitoramento elétrico** (voltagem, corrente, potência)
+- ✅ **Controle magnético** com visualizações
+- ✅ **Sistema de alertas** de segurança
+- ✅ **Animações fluidas** com Framer Motion
+- ✅ **Responsivo** para desktop e mobile
 
-1. **Selecione um Modelo**: Escolha entre os modelos pré-configurados
-2. **Inicie a Simulação**: Clique em "Iniciar" para começar a simulação
-3. **Monitore o Progresso**: Acompanhe as temperaturas dos bicos em tempo real
-4. **Visualize Camadas**: Observe o progresso camada por camada
+### ⚡ Hardware Arduino
 
-## 🎨 Modelos Disponíveis
+- ✅ **6 bicos de indução** independentes
+- ✅ **Controle PID** de temperatura
+- ✅ **Sensores de temperatura** (termopares K + LM35)
+- ✅ **Monitoramento elétrico** em tempo real
+- ✅ **Sistema de segurança** com parada de emergência
+- ✅ **Comunicação JSON** bidireceional
+- ✅ **Sistema de resfriamento** automático
 
-### Óculos Inteligentes
-- **Materiais**: Alumínio + Trilhas Elétricas + Vidro + Resina
-- **Camadas**: 15
-- **Tempo Estimado**: 3 minutos
+## 🔧 Tecnologias
 
-### Joia Multi-Material
-- **Materiais**: Bronze + Vidro Verde + Cobre + Resina
-- **Camadas**: 20
-- **Tempo Estimado**: 5 minutos
+### Frontend
+- **Next.js 15** - Framework React
+- **TypeScript** - Tipagem estática
+- **Tailwind CSS 4** - Estilização
+- **Framer Motion** - Animações
+- **Recharts** - Gráficos e visualizações
+- **Lucide React** - Ícones
 
-## 🔧 Tecnologias Utilizadas
+### Hardware
+- **Arduino Mega 2560** - Microcontrolador
+- **Termopares tipo K** - Sensores de temperatura
+- **ACS712** - Sensores de corrente
+- **MAX6675** - Amplificadores de termopar
+- **PWM Drivers** - Controle de potência
 
-- **Framework**: Next.js 15 (App Router)
-- **Linguagem**: TypeScript
-- **Styling**: Tailwind CSS
-- **Animações**: Framer Motion
-- **Ícones**: Lucide React
-- **Deploy**: Vercel
+## 🛡️ Segurança
 
-## 📊 Sistema de Monitoramento
+### ⚠️ Recursos de Segurança
 
-O sistema inclui:
-- **Relógios térmicos visuais** com indicadores de progresso
-- **Animações de aquecimento** com pulsação durante o processo
-- **Status em tempo real** de cada bico
-- **Variações naturais** de temperatura durante operação
+- **Parada de emergência** física
+- **Monitoramento contínuo** de limites
+- **Alarmes visuais e sonoros**
+- **Desligamento automático** por falha
+- **Sistema de resfriamento** sempre ativo
+- **Isolamento elétrico** adequado
 
-## 🚀 Deploy no Vercel
+### 📊 Limites de Segurança
 
-O projeto está pronto para deploy automático no Vercel. Conecte seu repositório GitHub e o deploy será feito automaticamente.
+- **Temperatura máx bobina:** 150°C
+- **Tensão máx sistema:** 264V
+- **Corrente total máx:** 300A
+- **Potência total máx:** 50kW
+
+## 🚀 Deploy
+
+### Vercel (Recomendado)
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/juliocamposmachado/Thermal)
+
+```bash
+# 1. Instale a CLI do Vercel
+npm i -g vercel
+
+# 2. Faça login
+vercel login
+
+# 3. Deploy
+vercel
+```
+
+### Outras Plataformas
+
+- **Netlify:** Conecte o repositório GitHub
+- **Railway:** `railway login && railway deploy`
+- **Render:** Conecte via dashboard
+
+## 📡 API Arduino
+
+### Comandos JSON
+
+```json
+// Habilitar bico
+{
+  "command": "enable_nozzle",
+  "nozzle_id": 0,
+  "material": "steel"
+}
+
+// Iniciar aquecimento
+{
+  "command": "start_heating",
+  "nozzle_id": 0
+}
+
+// Definir temperatura
+{
+  "command": "set_temperature",
+  "nozzle_id": 0,
+  "temperature": 1450
+}
+```
+
+### Respostas
+
+```json
+// Status em tempo real
+{
+  "type": "status_update",
+  "nozzles": [{
+    "id": 0,
+    "temperature": 1450.5,
+    "target_temp": 1450,
+    "current": 82.3,
+    "power": 14500,
+    "enabled": true
+  }],
+  "safety": {
+    "emergency_stop": false,
+    "alert_level": 0
+  }
+}
+```
+
+## 🤝 Contribuindo
+
+1. **Fork** o projeto
+2. **Crie** uma branch: `git checkout -b feature/nova-funcionalidade`
+3. **Commit** suas mudanças: `git commit -m 'Adiciona nova funcionalidade'`
+4. **Push** para a branch: `git push origin feature/nova-funcionalidade`
+5. **Abra** um Pull Request
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para detalhes.
 
 ## 👨‍💻 Autor
 
-**Julio** - Desenvolvedor Principal  
-**Projeto**: Abundance Thermal
+**Julio Campos Machado**
+- GitHub: [@juliocamposmachado](https://github.com/juliocamposmachado)
+- Email: julio@example.com
+
+## 🙏 Agradecimentos
+
+- **Next.js** pela excelente framework
+- **Vercel** pela plataforma de deploy
+- **Arduino** pela plataforma de hardware
+- **Comunidade open source** pelo apoio
 
 ---
 
-**🔥 Explore o futuro da manufatura com nossa simulação interativa!** 🚀
+**🔥 Transformando ideias em realidade com tecnologia de ponta!** ⚡
+
+*Developed with ❤️ by Julio Campos Machado*

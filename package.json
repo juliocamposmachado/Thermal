@@ -1,7 +1,16 @@
 {
-  "name": "3d-printer-simulator",
-  "version": "0.1.0",
-  "private": true,
+  "name": "thermal-3d-printer",
+  "version": "1.0.0",
+  "description": "Simulador de impressora 3D multimateriais com aquecimento por indução e controle Arduino",
+  "author": "Julio Campos Machado",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/juliocamposmachado/Thermal.git"
+  },
+  "homepage": "https://github.com/juliocamposmachado/Thermal",
+  "keywords": ["3d-printing", "arduino", "induction-heating", "simulation", "nextjs", "typescript"],
+  "license": "MIT",
+  "private": false,
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",

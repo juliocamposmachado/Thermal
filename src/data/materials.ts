@@ -1,5 +1,61 @@
 // data/materials.ts
-import { MaterialProperties, PrintModel } from '@/types/materials';
+import { MaterialProperties, PrintModel, PhysicalProperties } from '@/types/materials';
+
+// Propriedades físicas reais dos materiais
+const STEEL_PROPERTIES: PhysicalProperties = {
+  density: 8000, // kg/m³
+  specificHeat: 500, // J/(kg·K)
+  thermalConductivity: 16, // W/(m·K)
+  electricalResistivity: 7.2e-7, // Ω·m
+  magneticPermeability: 4πe-7 * 200, // H/m (ferromagnético)
+  curieTempperature: 770, // °C
+  thermalExpansion: 17e-6 // 1/K
+};
+
+const ALUMINUM_PROPERTIES: PhysicalProperties = {
+  density: 2700, // kg/m³
+  specificHeat: 897, // J/(kg·K)
+  thermalConductivity: 237, // W/(m·K)
+  electricalResistivity: 2.8e-8, // Ω·m
+  magneticPermeability: 4πe-7, // H/m (paramágnetico)
+  thermalExpansion: 23e-6 // 1/K
+};
+
+const GLASS_PROPERTIES: PhysicalProperties = {
+  density: 2500, // kg/m³
+  specificHeat: 840, // J/(kg·K)
+  thermalConductivity: 1.4, // W/(m·K)
+  electricalResistivity: 1e12, // Ω·m (isolante)
+  magneticPermeability: 4πe-7, // H/m (diamagnético)
+  thermalExpansion: 9e-6 // 1/K
+};
+
+const BRONZE_PROPERTIES: PhysicalProperties = {
+  density: 8800, // kg/m³
+  specificHeat: 380, // J/(kg·K)
+  thermalConductivity: 120, // W/(m·K)
+  electricalResistivity: 1.5e-7, // Ω·m
+  magneticPermeability: 4πe-7, // H/m (paramágnetico)
+  thermalExpansion: 18e-6 // 1/K
+};
+
+const COPPER_PROPERTIES: PhysicalProperties = {
+  density: 8960, // kg/m³
+  specificHeat: 385, // J/(kg·K)
+  thermalConductivity: 401, // W/(m·K)
+  electricalResistivity: 1.7e-8, // Ω·m
+  magneticPermeability: 4πe-7, // H/m (diamagnético)
+  thermalExpansion: 16.5e-6 // 1/K
+};
+
+const RESIN_PROPERTIES: PhysicalProperties = {
+  density: 1200, // kg/m³
+  specificHeat: 1670, // J/(kg·K)
+  thermalConductivity: 0.2, // W/(m·K)
+  electricalResistivity: 1e14, // Ω·m (isolante)
+  magneticPermeability: 4πe-7, // H/m (diamagnético)
+  thermalExpansion: 60e-6 // 1/K
+};
 
 export const MATERIALS: Record<string, MaterialProperties> = {
   steel: {
@@ -12,7 +68,15 @@ export const MATERIALS: Record<string, MaterialProperties> = {
     heatingTime: 8,
     color: '#C0C0C0',
     currentTemperature: 25,
-    status: 'standby'
+    status: 'standby',
+    physicalProperties: STEEL_PROPERTIES,
+    optimalPower: 15000, // W
+    optimalFrequency: 25000, // Hz
+    safetyLimits: {
+      maxTemperature: 1600, // °C
+      maxPower: 20000, // W
+      maxCurrent: 85 // A
+    }
   },
   aluminum: {
     id: 'aluminum',
@@ -24,7 +88,15 @@ export const MATERIALS: Record<string, MaterialProperties> = {
     heatingTime: 5,
     color: '#A8A8A8',
     currentTemperature: 25,
-    status: 'standby'
+    status: 'standby',
+    physicalProperties: ALUMINUM_PROPERTIES,
+    optimalPower: 8000, // W
+    optimalFrequency: 50000, // Hz
+    safetyLimits: {
+      maxTemperature: 750, // °C
+      maxPower: 12000, // W
+      maxCurrent: 60 // A
+    }
   },
   glass: {
     id: 'glass',
@@ -36,7 +108,15 @@ export const MATERIALS: Record<string, MaterialProperties> = {
     heatingTime: 10,
     color: '#87CEEB',
     currentTemperature: 25,
-    status: 'standby'
+    status: 'standby',
+    physicalProperties: GLASS_PROPERTIES,
+    optimalPower: 12000, // W
+    optimalFrequency: 15000, // Hz
+    safetyLimits: {
+      maxTemperature: 1500, // °C
+      maxPower: 16000, // W
+      maxCurrent: 70 // A
+    }
   },
   glass_green: {
     id: 'glass_green',
@@ -48,7 +128,15 @@ export const MATERIALS: Record<string, MaterialProperties> = {
     heatingTime: 10,
     color: '#90EE90',
     currentTemperature: 25,
-    status: 'standby'
+    status: 'standby',
+    physicalProperties: GLASS_PROPERTIES,
+    optimalPower: 12000, // W
+    optimalFrequency: 15000, // Hz
+    safetyLimits: {
+      maxTemperature: 1500, // °C
+      maxPower: 16000, // W
+      maxCurrent: 70 // A
+    }
   },
   resin: {
     id: 'resin',
@@ -60,7 +148,15 @@ export const MATERIALS: Record<string, MaterialProperties> = {
     heatingTime: 2,
     color: '#FF69B4',
     currentTemperature: 25,
-    status: 'standby'
+    status: 'standby',
+    physicalProperties: RESIN_PROPERTIES,
+    optimalPower: 2000, // W
+    optimalFrequency: 100000, // Hz
+    safetyLimits: {
+      maxTemperature: 300, // °C
+      maxPower: 3000, // W
+      maxCurrent: 15 // A
+    }
   },
   bronze: {
     id: 'bronze',
@@ -72,7 +168,15 @@ export const MATERIALS: Record<string, MaterialProperties> = {
     heatingTime: 6,
     color: '#CD7F32',
     currentTemperature: 25,
-    status: 'standby'
+    status: 'standby',
+    physicalProperties: BRONZE_PROPERTIES,
+    optimalPower: 10000, // W
+    optimalFrequency: 30000, // Hz
+    safetyLimits: {
+      maxTemperature: 1100, // °C
+      maxPower: 14000, // W
+      maxCurrent: 65 // A
+    }
   },
   copper: {
     id: 'copper',
@@ -84,7 +188,15 @@ export const MATERIALS: Record<string, MaterialProperties> = {
     heatingTime: 6,
     color: '#B87333',
     currentTemperature: 25,
-    status: 'standby'
+    status: 'standby',
+    physicalProperties: COPPER_PROPERTIES,
+    optimalPower: 12000, // W
+    optimalFrequency: 40000, // Hz
+    safetyLimits: {
+      maxTemperature: 1200, // °C
+      maxPower: 16000, // W
+      maxCurrent: 75 // A
+    }
   }
 };
 
@@ -162,27 +274,129 @@ export const getModel = (id: string): PrintModel | undefined => {
   return PRINT_MODELS[id];
 };
 
+// Cálculos físicos de aquecimento por indução
+export const calculateInductionHeating = (material: MaterialProperties, volume: number): {
+  heatingTime: number;
+  powerRequired: number;
+  efficiency: number;
+  energyConsumption: number;
+} => {
+  const { physicalProperties, meltingTemperature } = material;
+  const deltaT = meltingTemperature - 25; // Diferença de temperatura
+  const mass = volume * physicalProperties.density; // kg
+  
+  // Energia necessária para aquecer (Q = m * c * ΔT)
+  const energyRequired = mass * physicalProperties.specificHeat * deltaT; // J
+  
+  // Potência baseada na resistência elétrica e permeabilidade magnética
+  const resistivityFactor = Math.sqrt(1 / physicalProperties.electricalResistivity);
+  const permeabilityFactor = physicalProperties.magneticPermeability / (4 * Math.PI * 1e-7);
+  
+  // Eficiência de acoplamento magnético (ferromagnéticos são mais eficientes)
+  const efficiency = material.physicalProperties.curieTempperature ? 0.85 : 0.65;
+  
+  // Potência calculada considerando as propriedades do material
+  const powerRequired = material.optimalPower * (resistivityFactor * permeabilityFactor * 0.1);
+  
+  // Tempo de aquecimento real considerando perdas térmicas
+  const thermalLossFactor = 1 + (physicalProperties.thermalConductivity / 100);
+  const heatingTime = (energyRequired / (powerRequired * efficiency)) * thermalLossFactor;
+  
+  return {
+    heatingTime,
+    powerRequired,
+    efficiency,
+    energyConsumption: energyRequired / 3600000 // Wh
+  };
+};
+
+// Calcular parâmetros de segurança
+export const calculateSafetyParameters = (material: MaterialProperties, currentPower: number, currentTemp: number) => {
+  const tempRatio = currentTemp / material.safetyLimits.maxTemperature;
+  const powerRatio = currentPower / material.safetyLimits.maxPower;
+  
+  let overheatingRisk: 'low' | 'medium' | 'high' | 'critical' = 'low';
+  
+  if (tempRatio > 0.95 || powerRatio > 0.95) overheatingRisk = 'critical';
+  else if (tempRatio > 0.85 || powerRatio > 0.85) overheatingRisk = 'high';
+  else if (tempRatio > 0.70 || powerRatio > 0.70) overheatingRisk = 'medium';
+  
+  const voltageStability = powerRatio > 0.90 ? 'unstable' : powerRatio > 0.75 ? 'fluctuating' : 'stable';
+  
+  return {
+    overheatingRisk,
+    voltageStability,
+    currentOverload: currentPower > material.safetyLimits.maxPower,
+    thermalStress: tempRatio,
+    powerStress: powerRatio
+  };
+};
+
+// Cálculo de campo magnético
+export const calculateMagneticField = (material: MaterialProperties, current: number): {
+  fieldStrength: number;
+  fluxDensity: number;
+  couplingEfficiency: number;
+  eddyCurrentLoss: number;
+} => {
+  const coilTurns = 8; // Bobina com 8 espiras
+  const coilRadius = 0.025; // 25mm de raio
+  
+  // Campo magnético no centro da bobina (A/m)
+  const fieldStrength = (coilTurns * current) / (2 * coilRadius);
+  
+  // Densidade de fluxo magnético (Tesla)
+  const fluxDensity = material.physicalProperties.magneticPermeability * fieldStrength;
+  
+  // Eficiência de acoplamento (ferromagnéticos > paramágneticos > diamagnéticos)
+  let couplingEfficiency = 0.3; // Padrão para diamagnéticos
+  if (material.physicalProperties.curieTempperature) {
+    couplingEfficiency = 0.85; // Ferromagnéticos
+  } else if (material.physicalProperties.magneticPermeability > 4 * Math.PI * 1e-7) {
+    couplingEfficiency = 0.6; // Paramágneticos
+  }
+  
+  // Perdas por correntes parasitas (proporcional ao quadrado da freq e condutividade)
+  const frequency = material.optimalFrequency;
+  const conductivity = 1 / material.physicalProperties.electricalResistivity;
+  const eddyCurrentLoss = 0.001 * Math.pow(frequency / 1000, 2) * conductivity * Math.pow(fluxDensity, 2);
+  
+  return {
+    fieldStrength,
+    fluxDensity,
+    couplingEfficiency,
+    eddyCurrentLoss
+  };
+};
+
 // Função para calcular tempo estimado baseado nos materiais
 export const calculateEstimatedTime = (materialSequence: string[], layers: number): number => {
-  const timePerLayer = {
-    steel: 15,
-    aluminum: 8,
-    glass: 20,
-    glass_green: 20,
-    bronze: 12,
-    copper: 10,
-    resin: 5,
-    electrical_traces: 3,
-    components: 2
-  } as Record<string, number>;
-
   let totalTime = 0;
   const layersPerMaterial = Math.ceil(layers / materialSequence.length);
+  const volume = 0.001; // 1 cm³ por camada (estimativa)
   
   materialSequence.forEach(materialId => {
-    const timePerMaterialLayer = timePerLayer[materialId] || 5;
-    totalTime += timePerMaterialLayer * layersPerMaterial;
+    const material = MATERIALS[materialId];
+    if (material) {
+      const heating = calculateInductionHeating(material, volume);
+      totalTime += heating.heatingTime * layersPerMaterial;
+    } else {
+      // Componentes especiais
+      const specialTimes = {
+        electrical_traces: 3,
+        components: 2
+      } as Record<string, number>;
+      totalTime += (specialTimes[materialId] || 5) * layersPerMaterial;
+    }
   });
 
   return totalTime;
+};
+
+// Calcular potência total do sistema
+export const calculateSystemPower = (activeMaterials: string[]): number => {
+  return activeMaterials.reduce((total, materialId) => {
+    const material = MATERIALS[materialId];
+    return total + (material ? material.optimalPower : 0);
+  }, 0);
 };
