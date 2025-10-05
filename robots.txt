@@ -1,0 +1,8 @@
+# robots.txt para MetaForge (Like Look Solutions)
+# Atualize o domínio de produção no Vercel após o deploy, se necessário.
+
+User-agent: *
+Allow: /
+
+# Bloquear arquivos-fonte e mapas (opcional)
+Disallow: /*.map$
