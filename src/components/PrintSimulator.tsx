@@ -5,10 +5,42 @@ import { motion } from 'framer-motion';
 import { Play, Pause, Square, Settings, Layers, Clock } from 'lucide-react';
 import { ThermalGauge } from './ThermalGauge';
 import { MATERIALS, PRINT_MODELS, getMaterial, getModel } from '@/data/materials';
-import { SimulationState, NozzleStatus, PrintProgress } from '@/types/materials';
+
+// Tipo simplificado para nozzles na simulação
+interface SimpleNozzle {
+  id: string;
+  temperature: number;
+  targetTemperature: number;
+  status: 'idle' | 'heating' | 'ready' | 'extruding';
+  material?: string;
+}
+
+// Estado simplificado para simulação
+interface SimpleSimulationState {
+  isRunning: boolean;
+  isPaused: boolean;
+  selectedModel?: {
+    id: string;
+    name: string;
+    description: string;
+    materialSequence: string[];
+    estimatedLayers: number;
+    estimatedTime: number;
+  };
+  selectedMaterials: string[];
+  nozzles: SimpleNozzle[];
+  progress: {
+    currentLayer: number;
+    totalLayers: number;
+    currentMaterial: string;
+    progress: number;
+    timeElapsed: number;
+    timeRemaining: number;
+  };
+}
 
 export const PrintSimulator: React.FC = () => {
-  const [simulationState, setSimulationState] = useState<SimulationState>({
+  const [simulationState, setSimulationState] = useState<SimpleSimulationState>({
     isRunning: false,
     isPaused: false,
     selectedModel: undefined,
@@ -28,13 +60,13 @@ export const PrintSimulator: React.FC = () => {
 
   // Inicializar bicos
   useEffect(() => {
-    const initialNozzles: NozzleStatus[] = [
-      { id: 'Nozzle A', temperature: 25, targetTemperature: 0, status: 'idle' },
-      { id: 'Nozzle B', temperature: 25, targetTemperature: 0, status: 'idle' },
-      { id: 'Nozzle C', temperature: 25, targetTemperature: 0, status: 'idle' },
-      { id: 'Nozzle D', temperature: 25, targetTemperature: 0, status: 'idle' },
-      { id: 'Nozzle E', temperature: 25, targetTemperature: 0, status: 'idle' },
-      { id: 'Nozzle F', temperature: 25, targetTemperature: 0, status: 'idle' }
+    const initialNozzles: SimpleNozzle[] = [
+      { id: 'Nozzle A', temperature: 25, targetTemperature: 0, status: 'idle' as const },
+      { id: 'Nozzle B', temperature: 25, targetTemperature: 0, status: 'idle' as const },
+      { id: 'Nozzle C', temperature: 25, targetTemperature: 0, status: 'idle' as const },
+      { id: 'Nozzle D', temperature: 25, targetTemperature: 0, status: 'idle' as const },
+      { id: 'Nozzle E', temperature: 25, targetTemperature: 0, status: 'idle' as const },
+      { id: 'Nozzle F', temperature: 25, targetTemperature: 0, status: 'idle' as const }
     ];
 
     setSimulationState(prev => ({

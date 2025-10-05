@@ -7,7 +7,7 @@ const STEEL_PROPERTIES: PhysicalProperties = {
   specificHeat: 500, // J/(kg·K)
   thermalConductivity: 16, // W/(m·K)
   electricalResistivity: 7.2e-7, // Ω·m
-  magneticPermeability: 4πe-7 * 200, // H/m (ferromagnético)
+  magneticPermeability: 4 * Math.PI * 1e-7 * 200, // H/m (ferromagnético)
   curieTempperature: 770, // °C
   thermalExpansion: 17e-6 // 1/K
 };
@@ -17,7 +17,7 @@ const ALUMINUM_PROPERTIES: PhysicalProperties = {
   specificHeat: 897, // J/(kg·K)
   thermalConductivity: 237, // W/(m·K)
   electricalResistivity: 2.8e-8, // Ω·m
-  magneticPermeability: 4πe-7, // H/m (paramágnetico)
+  magneticPermeability: 4 * Math.PI * 1e-7, // H/m (paramágnetico)
   thermalExpansion: 23e-6 // 1/K
 };
 
@@ -26,7 +26,7 @@ const GLASS_PROPERTIES: PhysicalProperties = {
   specificHeat: 840, // J/(kg·K)
   thermalConductivity: 1.4, // W/(m·K)
   electricalResistivity: 1e12, // Ω·m (isolante)
-  magneticPermeability: 4πe-7, // H/m (diamagnético)
+  magneticPermeability: 4 * Math.PI * 1e-7, // H/m (diamagnético)
   thermalExpansion: 9e-6 // 1/K
 };
 
@@ -35,7 +35,7 @@ const BRONZE_PROPERTIES: PhysicalProperties = {
   specificHeat: 380, // J/(kg·K)
   thermalConductivity: 120, // W/(m·K)
   electricalResistivity: 1.5e-7, // Ω·m
-  magneticPermeability: 4πe-7, // H/m (paramágnetico)
+  magneticPermeability: 4 * Math.PI * 1e-7, // H/m (paramágnetico)
   thermalExpansion: 18e-6 // 1/K
 };
 
@@ -44,7 +44,7 @@ const COPPER_PROPERTIES: PhysicalProperties = {
   specificHeat: 385, // J/(kg·K)
   thermalConductivity: 401, // W/(m·K)
   electricalResistivity: 1.7e-8, // Ω·m
-  magneticPermeability: 4πe-7, // H/m (diamagnético)
+  magneticPermeability: 4 * Math.PI * 1e-7, // H/m (diamagnético)
   thermalExpansion: 16.5e-6 // 1/K
 };
 
@@ -53,7 +53,7 @@ const RESIN_PROPERTIES: PhysicalProperties = {
   specificHeat: 1670, // J/(kg·K)
   thermalConductivity: 0.2, // W/(m·K)
   electricalResistivity: 1e14, // Ω·m (isolante)
-  magneticPermeability: 4πe-7, // H/m (diamagnético)
+  magneticPermeability: 4 * Math.PI * 1e-7, // H/m (diamagnético)
   thermalExpansion: 60e-6 // 1/K
 };
 
@@ -207,7 +207,9 @@ export const PRINT_MODELS: Record<string, PrintModel> = {
     description: 'Óculos com armação de alumínio, lentes de vidro e componentes eletrônicos integrados',
     materialSequence: ['aluminum', 'electrical_traces', 'glass', 'resin'],
     estimatedLayers: 15,
-    estimatedTime: 180 // 3 minutos para demonstração
+    estimatedTime: 180, // 3 minutos para demonstração
+    complexity: 'complex' as const,
+    estimatedEnergy: 850 // Wh
   },
   decorative_pendant: {
     id: 'decorative_pendant',
@@ -215,7 +217,9 @@ export const PRINT_MODELS: Record<string, PrintModel> = {
     description: 'Pingente em aço inoxidável com detalhes em resina colorida',
     materialSequence: ['steel', 'resin'],
     estimatedLayers: 8,
-    estimatedTime: 120
+    estimatedTime: 120,
+    complexity: 'medium' as const,
+    estimatedEnergy: 420 // Wh
   },
   complex_jewelry: {
     id: 'complex_jewelry',
@@ -223,7 +227,9 @@ export const PRINT_MODELS: Record<string, PrintModel> = {
     description: 'Joia elaborada combinando metais e vidro colorido',
     materialSequence: ['bronze', 'glass_green', 'copper', 'resin'],
     estimatedLayers: 20,
-    estimatedTime: 300
+    estimatedTime: 300,
+    complexity: 'complex' as const,
+    estimatedEnergy: 1200 // Wh
   },
   electronic_case: {
     id: 'electronic_case',
@@ -231,7 +237,9 @@ export const PRINT_MODELS: Record<string, PrintModel> = {
     description: 'Case para componentes eletrônicos com trilhas condutoras integradas',
     materialSequence: ['aluminum', 'electrical_traces', 'components'],
     estimatedLayers: 12,
-    estimatedTime: 150
+    estimatedTime: 150,
+    complexity: 'medium' as const,
+    estimatedEnergy: 520 // Wh
   },
   artistic_vase: {
     id: 'artistic_vase',
@@ -239,7 +247,9 @@ export const PRINT_MODELS: Record<string, PrintModel> = {
     description: 'Vaso artístico com vidro transparente e detalhes em vidro verde',
     materialSequence: ['glass', 'glass_green'],
     estimatedLayers: 25,
-    estimatedTime: 400
+    estimatedTime: 400,
+    complexity: 'complex' as const,
+    estimatedEnergy: 980 // Wh
   },
   custom_tool: {
     id: 'custom_tool',
@@ -247,7 +257,9 @@ export const PRINT_MODELS: Record<string, PrintModel> = {
     description: 'Ferramenta híbrida com cabo em alumínio e ponta em aço',
     materialSequence: ['aluminum', 'steel'],
     estimatedLayers: 10,
-    estimatedTime: 140
+    estimatedTime: 140,
+    complexity: 'simple' as const,
+    estimatedEnergy: 380 // Wh
   }
 };
 
